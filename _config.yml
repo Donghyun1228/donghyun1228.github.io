@@ -1,94 +1,37 @@
-#
-# This file contains configuration flags to customize your site
-#
+# Basic Information
+title: Donghyun Shin
+position: Integrated M.S./Ph.D. Student
+affiliation: Seoul National University
+affiliation_link: https://www.snu.ac.kr/
+email: dawnme (at) snu.ac.kr
 
-# Name of your site (displayed in the header)
-name: Donghyun Shin
+# Search Engine Optimization (SEO)
+keywords: Donghyun Shin, embodied AI, robot learning, vision-language-action, computer vision, Seoul National University
+description: Homepage of Donghyun Shin, an integrated M.S./Ph.D. student at Seoul National University working on embodied AI and robot learning.
+canonical: https://donghyun1228.github.io/
 
-# Short bio or description (displayed in the header)
-# description: the profile of an engineer, researcher and software developer
+# Links
+google_scholar: https://scholar.google.com/citations?user=XRVE6KcAAAAJ
+github_link: https://github.com/Donghyun1228
+linkedin: https://www.linkedin.com/in/donghyun1228
 
-# URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: images/profile.jpg
+# Images
+avatar: ./assets/img/profile.jpg
+favicon: ./assets/img/favicon.png
+favicon_dark: ./assets/img/favicon.png
 
-#
-# Flags below are optional
-#
+# Footnote ("Powered by Jekyll and Minimal Light theme.")
+enable_footnote: true
 
-# Includes an icon in the footer for each username you enter
-footer-links:
-  dribbble:
-  email: dawnme@snu.ac.kr
-  facebook:
-  flickr:
-  github: Donghyun1228
-  instagram: 
-  linkedin: donghyun1228
-  pinterest:
-  rss: # just type anything here for a working RSS icon
-  twitter:
-  stackoverflow: # your stackoverflow profile, e.g. "users/50476/bart-kiers"
-  youtube: # channel/<your_long_string> or user/<user-name>
-  googleplus: # anything in your profile username that comes after plus.google.com/
-  googlescholar: https://scholar.google.com/citations?user=XRVE6KcAAAAJ
+# Auto Dark Mode
+auto_dark_mode: true
 
+# Font: "Serif" or "Sans Serif"
+font: "Serif"
 
-# Enter your Disqus shortname (not your username) to enable commenting on posts
-# You can find your shortname on the Settings page of your Disqus account
-disqus:
-
-# Enter your Google Analytics web tracking code (e.g. UA-2110908-2) to activate tracking
-google_analytics:
-# excerpt_separator: <!--more-->
-
-# Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
-# Used for Sitemap.xml and your RSS feed
-url: "https://donghyun1228.github.io" # the base hostname & protocol for your site
-
-# If you're hosting your site at a Project repository on GitHub pages
-# (http://yourusername.github.io/repository-name)
-# and NOT your User repository (http://yourusername.github.io)
-# then add in the baseurl here, like this: "/repository-name"
-#baseurl: ""
-
-#
-# !! You don't need to change any of the configuration flags below !!
-#
-
-#permalink: /:title/
-permalink: /
-
-
-# The release of Jekyll Now that you're using
-version: v1.2.0
-
-# Jekyll 3 now only supports Kramdown for Markdown
-kramdown:
-  # Use GitHub flavored markdown, including triple backtick fenced code blocks
-  input: GFM
-  # Jekyll 3 and GitHub Pages now only support rouge for syntax highlighting
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    # Use existing pygments syntax highlighting css
-    css_class: 'highlight'
-
-# Set the Sass partials directory, as we're using @imports
-sass:
-  style: :compressed # You might prefer to minify using :compressed
-
-# Use the following plug-ins
-plugins:
-      - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
-    #  - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
-
-# Exclude these files from your production _site
+# The following files will be removed from the generated website.
 exclude:
   - Gemfile
   - Gemfile.lock
-  - LICENSE
   - README.md
-  - CNAME
-  - command.txt
-  - todo.txt
-  - _temp/index.html
-  - _temp/
+  - LICENSE

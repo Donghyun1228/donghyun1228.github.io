@@ -1,0 +1,26 @@
+main:
+
+  - title: "Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts"
+    authors: Taewook Kang*, Taeheon Kim*, <strong>Donghyun Shin</strong>, Jonghyun Choi (*Equal contribution)
+    conference_short: ECCV
+    conference: European Conference on Computer Vision <strong>(ECCV)</strong>, 2026.
+    pdf: https://arxiv.org/pdf/2607.00666
+    code: https://github.com/snumprlab/dart
+    page: https://twkang43.github.io/projects/dart
+    image: ./assets/img/dart.png
+
+  - title: "BINDER: Instantly Adaptive Mobile Manipulation with Open-Vocabulary Commands"
+    authors: Seongwon Cho*, Daechul Ahn*, <strong>Donghyun Shin</strong>, Hyeonbeom Choi, San Kim, Jonghyun Choi (*Equal contribution)
+    conference_short: ICRA
+    conference: IEEE International Conference on Robotics and Automation <strong>(ICRA)</strong>, 2026.
+    pdf: https://arxiv.org/pdf/2511.22364
+    page: https://seongwon980.github.io/projects/binder
+    image: ./assets/img/binder.png
+
+  - title: "uCLIP: Parameter-Efficient Multilingual Extension of Vision-Language Models with Unpaired Data"
+    authors: Dahyun Chung*, <strong>Donghyun Shin*</strong>, Yujin Sung*, Seunggi Moon*, Jinwoo Jeon, Byung-Jun Lee (*Equal contribution)
+    conference_short: AAAI
+    conference: AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong>, 2026.
+    pdf: https://arxiv.org/pdf/2511.13036
+    page: https://dinyudin203.github.io/uCLIP-project/
+    image: ./assets/img/uclip.png
