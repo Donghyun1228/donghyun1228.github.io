@@ -5,7 +5,7 @@ date:   2026-01-20 00:00:00 +09:00
 image: /images/uclip.png
 categories: research
 author: "Donghyun Shin"
-authors: "Dahyun Chung, <strong>Donghyun Shin</strong>, Yujin Sung, Seunggi Moon, Jinwoo Jeon, Byung-Jun Lee"
+authors: "Dahyun Chung*, <strong>Donghyun Shin*</strong>, Yujin Sung*, Seunggi Moon*, Jinwoo Jeon, Byung-Jun Lee"
 venue: "AAAI Conference on Artificial Intelligence (AAAI)"
 arxiv: https://arxiv.org/abs/2511.13036
 website: https://dinyudin203.github.io/uCLIP-project/
