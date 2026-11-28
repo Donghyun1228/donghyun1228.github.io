@@ -1,0 +1,14 @@
+---
+layout: post
+title:  "Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts"
+date:   2026-07-01 00:00:00 +09:00
+image: /images/dart.png
+categories: research
+author: "Donghyun Shin"
+authors: "Taewook Kang, Taeheon Kim, <strong>Donghyun Shin</strong>, Jonghyun Choi"
+venue: "European Conference on Computer Vision (ECCV)"
+arxiv: https://arxiv.org/abs/2607.00666
+code: https://github.com/snumprlab/dart
+website: https://twkang43.github.io/projects/dart
+---
+With just one demonstration, we adapt a VLA model to a new camera pose or a different robot by adding a domain-specific weight vector, after aligning singular subspaces to filter out noise.
