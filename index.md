@@ -9,10 +9,14 @@ My research lies at the intersection of embodied AI, vision-language models, and
 
 ## Education
 
-- **Seoul National University**, Seoul, Korea  
-  Integrated M.S./Ph.D. Program (Advisor: Prof. Jonghyun Choi)
-- **Korea University**, Seoul, Korea  
-  B.S. in Mechanical Engineering
+- **Seoul National University**, Seoul, Korea (Mar. 2026 – Present)  
+  Integrated M.S./Ph.D. in Electrical and Computer Engineering (Advisor: Prof. Jonghyun Choi)
+- **Korea University**, Seoul, Korea (Mar. 2020 – Feb. 2026)  
+  B.S. in Mechanical Engineering and Computer Science & Engineering
+
+## Experience
+
+- **Undergraduate Research Intern**, Machine Perception and Reasoning Lab, Seoul National University (Mar. 2025 – Feb. 2026)
 
 ## Research Interests
 
