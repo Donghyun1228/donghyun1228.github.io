@@ -40,10 +40,11 @@
                 <a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">LinkedIn</a>
               </p>
             </td>
+            {% if site.avatar %}
             <td style="padding:2.5%;width:40%;max-width:40%">
-              <!-- TODO: 본인 사진으로 교체 (images/profile.jpg) -->
-              <img style="width:100%;max-width:100%" alt="profile photo" src="images/profile.jpg">
+              <img style="width:100%;max-width:100%" alt="profile photo" src="{{ site.avatar }}">
             </td>
+            {% endif %}
           </tr>
         </table>
 
