@@ -13,6 +13,7 @@ My research lies at the intersection of embodied AI, vision-language models, and
   Integrated M.S./Ph.D. in Electrical and Computer Engineering (Advisor: Prof. Jonghyun Choi)
 - **Korea University**, Seoul, Korea (Mar. 2020 – Feb. 2026)  
   B.S. in Mechanical Engineering and Computer Science & Engineering (GPA: 4.24/4.5)
+
 ## Research Interests
 
 - **Embodied AI & Robot Learning:** vision-language-action models, mobile manipulation
