@@ -1,5 +1,11 @@
 main:
 
+  - title: "A Paper on Demonstration-Free VLA Adaptation"
+    authors: <strong>Donghyun Shin</strong>, ...
+    conference_short: Under Review
+    conference: Under Review.
+    image: ./assets/img/under_review.png
+
   - title: "Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts"
     authors: Taewook Kang*, Taeheon Kim*, <strong>Donghyun Shin</strong>, Jonghyun Choi (*Equal contribution)
     conference_short: ECCV
