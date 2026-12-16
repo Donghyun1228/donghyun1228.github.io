@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="ProBE: Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing.">
+  <meta name="keywords" content="ProBE, VLA, Vision-Language-Action, Domain Adaptation, Inverse Dynamics, Robotics, Test-Time Training">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProBE: Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=21">
+  <script defer src="./static/js/index.js?v=8"></script>
+</head>
+<body>
+
+<!-- Hero Header (Nerfies Style) -->
+<section class="hero">
+  <div class="hero-body" style="padding-bottom: 1.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            ProBE: Demonstration-Free VLA Adaptation<br class="is-hidden-mobile">
+            by Inferring Actions from Task-Agnostic Probing
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://github.com/Donghyun1228" target="_blank" rel="noopener">Donghyun Shin</a><sup>1,*</sup>,</span>
+            <span class="author-block">Jimin Ryu<sup>1,*</sup>,</span>
+            <span class="author-block">Byeonghwi Kim<sup>1</sup>,</span>
+            <span class="author-block">Yejun Kim<sup>2</sup>,</span>
+            <span class="author-block">Seongwon Cho<sup>1</sup>,</span>
+            <span class="author-block">Jonghyun Choi<sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top: 0.35rem;">
+            <span class="author-block" style="margin-right: 1rem;"><sup>1</sup>Seoul National University</span>
+            <span class="author-block"><sup>2</sup>Sungkyunkwan University</span>
+          </div>
+
+          <div class="is-size-6 has-text-grey" style="margin-top: 0.2rem;">
+            <sup>*</sup>Equal contribution
+          </div>
+
+          <div class="column has-text-centered" style="padding-top: 1.2rem;">
+            <div class="publication-links">
+              <!-- Paper Link (replace href with camera-ready / arXiv PDF when ready) -->
+              <span class="link-block">
+                <a href="#method" class="external-link button is-normal is-rounded is-dark" title="Paper PDF coming soon">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper (Coming Soon)</span>
+                </a>
+              </span>
+              <!-- arXiv Link -->
+              <span class="link-block">
+                <a href="#method" class="external-link button is-normal is-rounded is-dark" title="arXiv link coming soon">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv (Coming Soon)</span>
+                </a>
+              </span>
+              <!-- Code Link -->
+              <span class="link-block">
+                <a href="#method" class="external-link button is-normal is-rounded is-dark" title="Code coming soon">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Coming Soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Hero Video & Headline Metrics -->
+<section class="hero teaser" id="video">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="publication-video" style="margin-bottom: 1.25rem;">
+        <video controls preload="metadata" poster="./static/images/real_demo_poster.jpg">
+          <source src="./static/videos/real_robot_demo.mp4?v=2" type="video/mp4">
+        </video>
+      </div>
+      <div class="tldr-box">
+        <span class="tldr-badge">TL;DR</span>
+        <strong>ProBE</strong> adapts a Vision-Language-Action (VLA) policy to new camera viewpoints and reoriented
+        robot bases <em>without any new demonstrations</em>, by inferring executed actions from task-agnostic random
+        probing motions through the policy's own action expert with sharing-guided regularization.
+      </div>
+
+      <details class="abstract-toggle" id="abstract">
+        <summary>Read full abstract</summary>
+        <div class="abstract-toggle-body">
+          Vision-language-action (VLA) policies degrade under different deployment configurations such as repositioned
+          cameras or reoriented robot bases even when tasks remain unchanged. Adapting to new configurations often
+          requires new demonstrations. Some demonstration-free methods instead train auxiliary predictors that adapt
+          the policy's representations while leaving the task action expert unchanged. To address these, we propose
+          <strong>Probing-Based Environment Adaptation for VLAs (ProBE)</strong>, which combines policy-based inverse
+          dynamics learning from task-agnostic probing with task-preserving layer regularization. A robot records its
+          actions and resulting observations during simple motions in the new configuration. The policy then learns
+          inverse dynamics by inferring executed actions from observation pairs with the same action expert used for
+          manipulation. To retain manipulation skills, we allow layers likely to encode knowledge common to
+          manipulation and inverse dynamics to adapt more freely, while tempering the others. Without demonstrations,
+          ProBE improves average success rates of 54.0% &rarr; 87.7% across six configuration changes in LIBERO and
+          54.2% &rarr; 92.4% on a real UR10e robot.
+        </div>
+      </details>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-value">54.0% &rarr; 87.7%</div>
+          <div class="metric-label">LIBERO (6 Config. Changes)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">54.2% &rarr; 92.4%</div>
+          <div class="metric-label">Real UR10e (Camera + Base Change)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">Demo-Free</div>
+          <div class="metric-label">Autonomous Probing Only</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Motivation -->
+<section class="section" id="motivation">
+  <div class="container is-max-desktop">
+    <div class="section-header">
+      <span class="section-tag">Motivation</span>
+      <h2 class="section-title">VLA Policies Fail Under Configuration Changes</h2>
+    </div>
+
+    <div class="figure-stage-wide" style="margin-bottom: 1.5rem;">
+      <img src="./static/images/fig1a_motivation.png" alt="VLA policies fail under configuration changes" style="max-width: 900px; width: 100%;">
+    </div>
+
+    <div class="content" style="font-size: 1.02rem; line-height: 1.7; color: #3c4652;">
+      <p>
+        Vision-Language-Action (VLA) policies succeed in the configuration they were trained in, yet fail sharply when
+        the camera is repositioned or the robot base is reoriented, even on the exact same tasks. Both changes
+        alter how visual observations map to robot actions, dropping LIBERO success from <strong>97% &rarr; 17%</strong>
+        under the largest configuration changes.
+      </p>
+      <p>
+        <strong>Demonstration-based methods</strong> can adapt to new configurations, but require collecting new human
+        demonstrations whenever the setup changes. <strong>Demonstration-free methods</strong> remove this
+        teleoperation burden, yet rely on separate auxiliary heads that leave the action expert unchanged, failing
+        to effectively learn the changed observation&ndash;action mapping.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Approach -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="section-header">
+      <span class="section-tag">Approach</span>
+      <h2 class="section-title">Inverse Dynamics Through the Policy's Own Action Expert</h2>
+      <p class="section-subtitle">
+        ProBE adapts both the vision encoder and action expert from random probing motions while preserving
+        manipulation skills via layer-wise sharing-guided regularization.
+      </p>
+    </div>
+
+    <div id="approach-stage-container" class="approach-stage-container">
+      <!-- 3-Panel Interactive Strip (all 3 stay visible; clicked stage expands) -->
+      <div id="approach-overview-grid" class="approach-overview-grid" role="tablist" aria-label="ProBE Approach Stages">
+        <button type="button" class="approach-panel-btn" data-stage-select="a" style="--base-ratio: 1.098; --active-flex: 1.807;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 1: Source Preparation">
+          <img src="./static/images/fig2a_source_prep.png" alt="Stage 1: Source Preparation">
+        </button>
+        <button type="button" class="approach-panel-btn" data-stage-select="b" style="--base-ratio: 1.0; --active-flex: 1.602;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 2: Measure Layer Sharing">
+          <img src="./static/images/fig2b_layer_sharing.png" alt="Stage 2: Measure Layer Sharing">
+        </button>
+        <button type="button" class="approach-panel-btn" data-stage-select="c" style="--base-ratio: 1.254; --active-flex: 2.167;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 3: Target Adaptation">
+          <img src="./static/images/fig2c_target_adapt.png" alt="Stage 3: Target Adaptation">
+        </button>
+      </div>
+
+      <p id="approach-hint" class="approach-hint">Click any stage to focus and read details.</p>
+
+      <!-- Detail Panel Below the 3 Figures -->
+      <div id="approach-detail-panel" class="approach-detail-panel" role="tabpanel" aria-live="polite">
+        <div class="approach-detail-header">
+          <div class="approach-detail-title-group">
+            <span id="spotlight-badge" class="approach-stage-badge"></span>
+            <h3 id="spotlight-title" class="spotlight-title"></h3>
+          </div>
+          <button id="zoom-back-btn" class="zoom-back-btn" type="button" aria-label="Reset stage view">
+            Reset view &times;
+          </button>
+        </div>
+        <p id="spotlight-desc" class="spotlight-desc"></p>
+        <ul id="spotlight-bullets" class="spotlight-bullets"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiments -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="section-header">
+      <span class="section-tag">Experiments</span>
+      <h2 class="section-title">Strong Recovery in Simulation and the Real World</h2>
+      <p class="section-subtitle">
+        Evaluated across 6 configuration changes on 40 LIBERO tasks and a composite camera + base change on a real
+        UR10e robot, outperforming even demonstration-based baselines.
+      </p>
+    </div>
+
+    <!-- 1. Quantitative Tables First (Tabbed Panel) -->
+    <h3 class="sub-heading" style="margin-top: 1.25rem;">Quantitative Results</h3>
+    <div class="panel-tabs" data-tab-group="quant-tables">
+      <button type="button" class="panel-tab-btn is-active" data-tab-target="table-panel-libero">LIBERO Simulation (40 Tasks)</button>
+      <button type="button" class="panel-tab-btn" data-tab-target="table-panel-real">Real-World UR10e (4 Tasks)</button>
+    </div>
+
+    <div id="table-panel-libero" class="tab-panel is-active" data-tab-panel-group="quant-tables">
+      <div class="table-wrap">
+        <p class="sub-note">Success rate (%) across 6 configuration changes (mean &plusmn; std over 3 seeds). Best in <strong>bold</strong>, second-best <u>underlined</u>.</p>
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="method-col">Method</th>
+              <th colspan="3">Action-frame rotation</th>
+              <th colspan="3">Viewpoint shift</th>
+              <th rowspan="2">Average</th>
+            </tr>
+            <tr>
+              <th>10&deg;</th>
+              <th>20&deg;</th>
+              <th>30&deg;</th>
+              <th>Small</th>
+              <th>Medium</th>
+              <th>Large</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="method-col">Zero-shot</td>
+              <td>86.0<span class="sub-std">&plusmn;0.7</span></td>
+              <td>53.1<span class="sub-std">&plusmn;0.6</span></td>
+              <td>21.3<span class="sub-std">&plusmn;0.5</span></td>
+              <td>88.4<span class="sub-std">&plusmn;0.1</span></td>
+              <td>63.5<span class="sub-std">&plusmn;0.5</span></td>
+              <td>11.7<span class="sub-std">&plusmn;0.4</span></td>
+              <td>54.0<span class="sub-std">&plusmn;0.2</span></td>
+            </tr>
+            <tr class="group-header">
+              <td colspan="8">Demonstration-based methods</td>
+            </tr>
+            <tr>
+              <td class="method-col">FLA</td>
+              <td>88.8<span class="sub-std">&plusmn;0.3</span></td>
+              <td>64.5<span class="sub-std">&plusmn;1.0</span></td>
+              <td>30.1<span class="sub-std">&plusmn;0.6</span></td>
+              <td>90.7<span class="sub-std">&plusmn;0.6</span></td>
+              <td>73.5<span class="sub-std">&plusmn;0.5</span></td>
+              <td>47.6<span class="sub-std">&plusmn;0.6</span></td>
+              <td>65.9<span class="sub-std">&plusmn;0.2</span></td>
+            </tr>
+            <tr>
+              <td class="method-col">RETAIN</td>
+              <td>89.1<span class="sub-std">&plusmn;0.4</span></td>
+              <td>75.6<span class="sub-std">&plusmn;0.9</span></td>
+              <td><span class="second-best">55.7</span><span class="sub-std">&plusmn;0.6</span></td>
+              <td>79.1<span class="sub-std">&plusmn;0.9</span></td>
+              <td>64.0<span class="sub-std">&plusmn;0.3</span></td>
+              <td>42.9<span class="sub-std">&plusmn;0.6</span></td>
+              <td>67.7<span class="sub-std">&plusmn;0.1</span></td>
+            </tr>
+            <tr>
+              <td class="method-col">DART</td>
+              <td><span class="second-best">91.8</span><span class="sub-std">&plusmn;0.1</span></td>
+              <td><span class="second-best">77.2</span><span class="sub-std">&plusmn;1.0</span></td>
+              <td>53.7<span class="sub-std">&plusmn;0.5</span></td>
+              <td><span class="second-best">91.3</span><span class="sub-std">&plusmn;0.5</span></td>
+              <td><span class="second-best">80.9</span><span class="sub-std">&plusmn;0.7</span></td>
+              <td><span class="second-best">61.3</span><span class="sub-std">&plusmn;0.6</span></td>
+              <td><span class="second-best">76.0</span><span class="sub-std">&plusmn;0.4</span></td>
+            </tr>
+            <tr class="group-header">
+              <td colspan="8">Demonstration-free methods</td>
+            </tr>
+            <tr>
+              <td class="method-col">WorldAgen</td>
+              <td>85.8<span class="sub-std">&plusmn;0.7</span></td>
+              <td>50.4<span class="sub-std">&plusmn;0.9</span></td>
+              <td>20.9<span class="sub-std">&plusmn;1.1</span></td>
+              <td>89.3<span class="sub-std">&plusmn;0.5</span></td>
+              <td>59.3<span class="sub-std">&plusmn;0.1</span></td>
+              <td>20.6<span class="sub-std">&plusmn;0.2</span></td>
+              <td>54.4<span class="sub-std">&plusmn;0.1</span></td>
+            </tr>
+            <tr>
+              <td class="method-col">ILA</td>
+              <td>86.2<span class="sub-std">&plusmn;0.4</span></td>
+              <td>53.8<span class="sub-std">&plusmn;0.6</span></td>
+              <td>22.2<span class="sub-std">&plusmn;0.4</span></td>
+              <td>89.7<span class="sub-std">&plusmn;0.5</span></td>
+              <td>66.7<span class="sub-std">&plusmn;1.2</span></td>
+              <td>22.3<span class="sub-std">&plusmn;0.4</span></td>
+              <td>56.8<span class="sub-std">&plusmn;0.2</span></td>
+            </tr>
+            <tr>
+              <td class="method-col">MoVie</td>
+              <td>85.8<span class="sub-std">&plusmn;0.5</span></td>
+              <td>51.4<span class="sub-std">&plusmn;0.2</span></td>
+              <td>21.8<span class="sub-std">&plusmn;0.8</span></td>
+              <td>89.0<span class="sub-std">&plusmn;0.4</span></td>
+              <td>72.5<span class="sub-std">&plusmn;0.2</span></td>
+              <td>61.2<span class="sub-std">&plusmn;0.6</span></td>
+              <td>63.6<span class="sub-std">&plusmn;0.1</span></td>
+            </tr>
+            <tr class="ours-row">
+              <td class="method-col">ProBE (Ours)</td>
+              <td>95.0<span class="sub-std">&plusmn;0.3</span></td>
+              <td>93.6<span class="sub-std">&plusmn;0.4</span></td>
+              <td>91.9<span class="sub-std">&plusmn;0.6</span></td>
+              <td>91.4<span class="sub-std">&plusmn;0.1</span></td>
+              <td>81.2<span class="sub-std">&plusmn;0.1</span></td>
+              <td>73.0<span class="sub-std">&plusmn;0.8</span></td>
+              <td>87.7<span class="sub-std">&plusmn;0.1</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="table-panel-real" class="tab-panel" data-tab-panel-group="quant-tables">
+      <div class="table-wrap">
+        <p class="sub-note">Success rate (%) over 36 trials per task under composite viewpoint shift + 30&deg; rotation.</p>
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="method-col">Method</th>
+              <th colspan="4">Task</th>
+              <th rowspan="2">Avg.</th>
+            </tr>
+            <tr>
+              <th>Stack</th>
+              <th>Stapler</th>
+              <th>Lemon</th>
+              <th>Hang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="method-col">Zero-shot</td>
+              <td>38.9</td>
+              <td>55.6</td>
+              <td>77.8</td>
+              <td>44.4</td>
+              <td>54.2</td>
+            </tr>
+            <tr>
+              <td class="method-col">MoVie (w/o demos)</td>
+              <td>44.4</td>
+              <td>66.7</td>
+              <td>69.4</td>
+              <td>41.7</td>
+              <td>55.6</td>
+            </tr>
+            <tr>
+              <td class="method-col">DART (w/ demos)</td>
+              <td>63.9</td>
+              <td>66.7</td>
+              <td>63.9</td>
+              <td>66.7</td>
+              <td>65.3</td>
+            </tr>
+            <tr class="ours-row">
+              <td class="method-col">ProBE (Ours, w/o demos)</td>
+              <td>88.9</td>
+              <td>94.4</td>
+              <td>100.0</td>
+              <td>86.1</td>
+              <td>92.4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Real-World Rollouts by Task (Single Synchronized 3-Way Split-Screen Video, Third-Person Only) -->
+    <h3 class="sub-heading" id="rollouts" style="margin-top: 2.5rem;">Real-World UR10e Rollouts by Task</h3>
+    <p class="sub-note">Select a task to compare the policy in the source configuration, zero-shot in the target configuration, and after ProBE adaptation.</p>
+
+    <div class="panel-tabs" data-tab-group="task-rollouts">
+      <button type="button" class="panel-tab-btn is-active" data-tab-target="task-panel-stack">Stack (38.9% &rarr; 88.9%)</button>
+      <button type="button" class="panel-tab-btn" data-tab-target="task-panel-stapler">Stapler (55.6% &rarr; 94.4%)</button>
+      <button type="button" class="panel-tab-btn" data-tab-target="task-panel-hang">Hang (44.4% &rarr; 86.1%)</button>
+      <button type="button" class="panel-tab-btn" data-tab-target="task-panel-lemon">Lemon (77.8% &rarr; 100.0%)</button>
+    </div>
+
+    <!-- Stack Panel (3-way) -->
+    <div id="task-panel-stack" class="tab-panel is-active" data-tab-panel-group="task-rollouts">
+      <div class="split-video-header-3">
+        <div class="rollout-slot-label">Source Config.</div>
+        <div class="rollout-slot-label">Target · Zero-Shot <span class="slot-rate">(38.9%)</span></div>
+        <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(88.9%)</span></div>
+      </div>
+      <div class="split-video-wrap">
+        <video autoplay muted loop playsinline controls>
+          <source src="./static/videos/real_stack_compare.mp4?v=3way" type="video/mp4">
+        </video>
+        <div class="split-divider-1"></div>
+        <div class="split-divider-2"></div>
+        <span class="speed-badge">4&times;</span>
+      </div>
+    </div>
+
+    <!-- Stapler Panel (3-way) -->
+    <div id="task-panel-stapler" class="tab-panel" data-tab-panel-group="task-rollouts">
+      <div class="split-video-header-3">
+        <div class="rollout-slot-label">Source Config.</div>
+        <div class="rollout-slot-label">Target · Zero-Shot <span class="slot-rate">(55.6%)</span></div>
+        <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(94.4%)</span></div>
+      </div>
+      <div class="split-video-wrap">
+        <video muted loop playsinline controls>
+          <source src="./static/videos/real_stapler_compare.mp4?v=3way" type="video/mp4">
+        </video>
+        <div class="split-divider-1"></div>
+        <div class="split-divider-2"></div>
+        <span class="speed-badge">4&times;</span>
+      </div>
+    </div>
+
+    <!-- Hang Panel (3-way) -->
+    <div id="task-panel-hang" class="tab-panel" data-tab-panel-group="task-rollouts">
+      <div class="split-video-header-3">
+        <div class="rollout-slot-label">Source Config.</div>
+        <div class="rollout-slot-label">Target · Zero-Shot <span class="slot-rate">(44.4%)</span></div>
+        <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(86.1%)</span></div>
+      </div>
+      <div class="split-video-wrap">
+        <video muted loop playsinline controls>
+          <source src="./static/videos/real_hang_compare.mp4?v=3way-bot" type="video/mp4">
+        </video>
+        <div class="split-divider-1"></div>
+        <div class="split-divider-2"></div>
+        <span class="speed-badge">4&times;</span>
+      </div>
+    </div>
+
+    <!-- Lemon Panel (3-way) -->
+    <div id="task-panel-lemon" class="tab-panel" data-tab-panel-group="task-rollouts">
+      <div class="split-video-header-3">
+        <div class="rollout-slot-label">Source Config.</div>
+        <div class="rollout-slot-label">Target · Zero-Shot <span class="slot-rate">(77.8%)</span></div>
+        <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(100.0%)</span></div>
+      </div>
+      <div class="split-video-wrap">
+        <video muted loop playsinline controls>
+          <source src="./static/videos/real_lemon_compare.mp4?v=3way" type="video/mp4">
+        </video>
+        <div class="split-divider-1"></div>
+        <div class="split-divider-2"></div>
+        <span class="speed-badge">4&times;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Analysis -->
+<section class="section" id="analysis">
+  <div class="container is-max-desktop">
+    <div class="section-header">
+      <span class="section-tag">Analysis</span>
+      <h2 class="section-title">A Closer Look at How ProBE Works</h2>
+      <p class="section-subtitle">
+        We examine ProBE's key design choices, how neurons are shared across layers, and how performance scales with
+        the probing budget.
+      </p>
+    </div>
+
+    <!-- Analysis 1: Component Ablation (Table 3) -->
+    <div class="analysis-item">
+      <h3 class="sub-heading" style="margin-top: 0;">Component Ablation</h3>
+      <p class="sub-note">
+        Success rate (%) in LIBERO under large viewpoint shift (View-L) and 30&deg; action-frame rotation (AFR-30&deg;).
+        Both sharing the action expert and applying regularization are needed, lifting average success from
+        <strong>16.5%</strong> (zero-shot) to <strong>82.7%</strong>.
+      </p>
+      <div class="table-wrap" style="max-width: 600px; margin: 0 auto;">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Shared head</th>
+              <th>Reg. <em>R</em></th>
+              <th>View-L</th>
+              <th>AFR-30&deg;</th>
+              <th>Avg.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&ndash;</td>
+              <td colspan="2">Zero-shot</td>
+              <td>11.3</td>
+              <td>21.7</td>
+              <td>16.5</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>&#10007;</td>
+              <td>&#10007;</td>
+              <td>63.4</td>
+              <td>26.2</td>
+              <td>44.8</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>&#10007;</td>
+              <td>&#10003;</td>
+              <td>64.3</td>
+              <td>28.4</td>
+              <td>46.3</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>&#10003;</td>
+              <td>&#10007;</td>
+              <td>49.4</td>
+              <td>61.8</td>
+              <td>55.6</td>
+            </tr>
+            <tr class="ours-row">
+              <td>4</td>
+              <td>&#10003;</td>
+              <td>&#10003;</td>
+              <td>74.0</td>
+              <td>91.4</td>
+              <td>82.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Analysis 2: Regularization Across Layers (Table 4) -->
+    <div class="analysis-item">
+      <h3 class="sub-heading" style="margin-top: 0;">Regularization Across Layers</h3>
+      <p class="sub-note">
+        Comparing layer-wise regularization weights <em>w<sub>l</sub></em> on LIBERO (View-L and AFR-30&deg;).
+        Sharing-guided weighting (1 &minus; <em>s<sub>l</sub><sup>k</sup></em>) achieves <strong>82.7%</strong>,
+        outperforming both uniform (77.6%) and inverted (74.1%) regularization.
+      </p>
+      <div class="table-wrap" style="max-width: 600px; margin: 0 auto;">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th class="method-col">Regularization</th>
+              <th>Weight <em>w<sub>l</sub></em></th>
+              <th>View-L</th>
+              <th>AFR-30&deg;</th>
+              <th>Avg.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="method-col">None</td>
+              <td>0</td>
+              <td>49.4</td>
+              <td>61.8</td>
+              <td>55.6</td>
+            </tr>
+            <tr>
+              <td class="method-col">Uniform</td>
+              <td>1</td>
+              <td>69.1</td>
+              <td>86.1</td>
+              <td>77.6</td>
+            </tr>
+            <tr>
+              <td class="method-col">Inverted</td>
+              <td><em>s<sub>l</sub><sup>k</sup></em></td>
+              <td>61.4</td>
+              <td>86.8</td>
+              <td>74.1</td>
+            </tr>
+            <tr class="ours-row">
+              <td class="method-col">Sharing-guided</td>
+              <td>1 &minus; <em>s<sub>l</sub><sup>k</sup></em></td>
+              <td>74.0</td>
+              <td>91.4</td>
+              <td>82.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Analysis 3: Neuron Sharing Across Layers (Fig. 4) -->
+    <div class="analysis-item">
+      <h3 class="sub-heading" style="margin-top: 0;">Neuron Sharing Across Layers</h3>
+      <p class="sub-note">
+        Both the vision encoder and action expert share their early layers almost fully, while sharing decreases in
+        deeper layers where most unshared neurons are manipulation-specific. This aligns with the well-known trend that
+        early layers learn general, transferable features whereas deeper layers become task-specific, allowing
+        sharing-guided regularization to adapt shared dynamics while protecting manipulation skills.
+      </p>
+      <div class="figure-stage">
+        <img src="./static/images/fig4_neuron_sharing.png" alt="Neuron sharing between manipulation and IDM across layers" style="max-width: 560px; width: 100%;">
+      </div>
+    </div>
+
+    <!-- Analysis 3: Scaling the Probing Budget (Fig. 5) -->
+    <div class="analysis-item">
+      <h3 class="sub-heading" style="margin-top: 0;">Scaling the Probing Budget</h3>
+      <p class="sub-note">
+        With under <strong>1 min (1k frames)</strong> of probing, ProBE beats all demonstration-free baselines
+        (53.2% vs. 41.5%). With just <strong>4 min (5k frames)</strong>, it surpasses even the best demonstration-based
+        baseline (67.2% vs. 57.5%).
+      </p>
+      <div class="figure-stage">
+        <img src="./static/images/fig5_scaling.png" alt="Scaling the probing budget" style="max-width: 560px; width: 100%;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <div class="section-header" style="margin-bottom: 1rem;">
+      <span class="section-tag">Citation</span>
+      <h2 class="section-title">Cite this work</h2>
+    </div>
+    <pre class="bibtex-block"><code>% BibTeX will be released once the paper is publicly available.</code></pre>
+  </div>
+</section>
+
+<!-- Footer (Nerfies Attribution) -->
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered is-size-7">
+          <p>
+            This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page template,
+            licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
