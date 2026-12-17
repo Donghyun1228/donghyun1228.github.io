@@ -1088,3 +1088,54 @@ table.academic-table .second-best {
   font-size: inherit;
 }
 
+
+/* Desktop simulator launcher */
+.sim-note summary { cursor: pointer; }
+.sim-note a { color: var(--fern); text-decoration: underline; }
+.sim-note { margin: 12px auto; color: #617068; font-size: 13px; }
+#gello [hidden] { display: none !important; }
+#gello .container { max-width: 960px; margin: auto; }
+#gello { scroll-margin-top: 15px; --fern: #1f5f4a; }
+.sim-desktop { display: none; }
+#sim-intro, .sim-desktop {
+  border: 1px solid #d7dfdc; border-radius: 14px; overflow: hidden;
+  font: 400 16px/1.5 'Google Sans','Noto Sans',sans-serif; color: #40564c;
+}
+.sim-route { display: grid; grid-template-columns: 1fr 1fr; }
+.sim-route > div { padding: 28px 32px; display: flex; flex-direction: column; align-items: start; }
+.sim-route > div + div { border-left: 1px solid #d7dfdc; }
+.sim-route h3 { display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 600; color: #18392f; }
+.sim-route h3 span { font-size: 15px; color: var(--fern); background: #e8f3ed; border-radius: 50%; padding: 7px 10px; }
+.sim-route p { margin: 12px 0 20px; }
+.sim-route button, #sim-tutorial button {
+  font: 600 16px/1.4 'Google Sans',sans-serif; background: var(--fern); color: white;
+  cursor: pointer; border-radius: 8px; padding: 11px 18px; border: 1px solid var(--fern); margin-top: auto;
+}
+.sim-route button:hover, #sim-tutorial button:hover { background: #143f32; }
+.sim-route button span { margin-left: 9px; }
+.sim-route button:disabled { cursor: wait; opacity: .55; }
+#sim-skip { background: white; color: var(--fern); border-color: #adc4b8; }
+#sim-skip:hover { background: #eff7f2; }
+#sim-message,.sim-desktop { padding: 16px 32px; background: #f6f9f6; }
+#sim-message { font-size: 15px; padding-top: 10px; }
+.sim-graphics {
+  display: flex; align-items: center; gap: 12px; padding: 16px 32px 0; color: #355348;
+  background: #f6f9f6; font-size: 15px; border-top: 1px solid #d7dfdc;
+}
+.sim-graphics label { font-weight: 600; }
+#sim-graphics,#sim-display {
+  font: inherit; font-size: 14px; font-weight: 600; color: #245741; background: white;
+  border: 1px solid #adc4b8; border-radius: 7px; padding: 6px 8px; cursor: pointer;
+}
+#sim-intro[aria-busy=true] #sim-message { font-weight: 600; color: var(--fern); }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  #gello :is(#sim-intro,.sim,.sim-note) { display: none; }
+  .sim-desktop { display: block; padding: 18px; }
+}
+
+
+#sim-message { padding-bottom: 4px; }
+.sim-files { padding: 0 32px 16px; background: #f6f9f6; font-size: 15px; }
+.sim-files summary { cursor: pointer; color: var(--fern); font-weight: 600; }
+.sim-files ul { margin-top: 10px; line-height: 1.8; }
+.sim-files code { color: #355348; background: transparent; padding: 0; }

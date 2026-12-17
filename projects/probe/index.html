@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=21">
-  <script defer src="./static/js/index.js?v=8"></script>
+  <link rel="stylesheet" href="./static/css/index.css?v=23">
+  <script defer src="./static/js/index.js?v=14"></script>
 </head>
 <body>
 
@@ -619,6 +619,185 @@
         <img src="./static/images/fig5_scaling.png" alt="Scaling the probing budget" style="max-width: 560px; width: 100%;">
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="gello" aria-labelledby="gello-title">
+  <div class="container is-max-desktop">
+    <div class="section-header">
+      <span class="section-tag">Interactive demo</span>
+      <h2 class="section-title" id="gello-title">How long does it take to collect one demo?</h2>
+      <p class="section-subtitle">In a new environment, it can take hours to build and install teleoperation hardware before you record your first demonstration. Assemble GELLO and record one of four tasks with the UR10e. Meanwhile, watch ProBE collect observations by exploring the workspace.</p>
+    </div>
+    <p class="sim-desktop">Open this demo on a desktop with a mouse or trackpad to assemble GELLO and operate the robot.</p>
+    <div id="sim-intro">
+      <div class="sim-route">
+        <div>
+          <h3><span>01</span> Assemble GELLO</h3>
+          <p>Fit the motors, tighten the screws and plug in the cables. Follow the arrows from the gold ring to the mint ring.</p>
+          <button id="sim-start">Start simulator <span aria-hidden="true">→</span></button>
+        </div>
+        <div>
+          <h3><span>02</span> Teleoperate</h3>
+          <p>Stack cubes, hang tape, plate a lemon or press a stapler with your mouse. If you skip assembly, the total includes a 30-minute estimate for that step.</p>
+          <button id="sim-skip">Skip to teleoperation <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="sim-graphics">
+        <label for="sim-graphics">Graphics</label>
+        <select id="sim-graphics" aria-describedby="sim-graphics-help">
+          <option value="cpu">CPU mode</option>
+          <option value="gpu">GPU mode</option>
+        </select>
+        <span id="sim-graphics-help">GPU uses WebGL for richer lighting. Choose CPU if you’ve had graphics crashes. You can switch while playing.</span>
+      </div>
+      <p id="sim-message" role="status">Assembly loads about <strong>1.8 MB</strong> plus a <strong>0.5 MB</strong> ProBE video. Starting directly in teleoperation loads about <strong>3.5 MB</strong>.</p>
+      <details class="sim-files">
+        <summary>What gets downloaded?</summary>
+        <ul>
+          <li><strong>1.1 MB</strong> · GELLO controller and motor models (<code>leader.glb.gz</code>)</li>
+          <li><strong>0.5 MB</strong> · ProBE preview during assembly (<code>gello-probe.mp4</code>)</li>
+          <li><strong>1.7 MB</strong> · Teleoperation only — UR10e arm, gripper and joint description (<code>ur10e.glb.gz</code> and <code>ur10e.urdf</code>)</li>
+          <li><strong>0.7 MB</strong> · Three.js, simulation scripts and styles (JavaScript and CSS)</li>
+        </ul>
+      </details>
+    </div>
+    <div class="sim" hidden>
+      <div class="sim-nav">
+        <button id="sim-build" aria-pressed="true">01 &nbsp; Assemble GELLO</button>
+        <button id="sim-drive" aria-pressed="false">02 &nbsp; Teleoperate</button>
+        <select id="sim-display" aria-label="Graphics mode" title="Switch graphics without restarting">
+          <option value="cpu">CPU mode</option>
+          <option value="gpu">GPU mode</option>
+        </select>
+        <div class="sim-tools">
+          <button id="sim-guide" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></svg>How to play</button>
+          <button id="sim-undo" aria-label="Undo" title="Undo last part"><svg viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M3 10h11q7 0 7 8v1"/></svg></button>
+          <button id="sim-home" aria-label="Frame workbench" title="Frame workbench"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button id="sim-reset" aria-label="Restart stage" title="Restart stage"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+          <button id="sim-expand" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+      </div>
+      <div id="sim-tasks" role="group" aria-label="Teleoperation task" hidden>
+        <button data-task="stack" aria-pressed="true"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 6 9-4 9 4v8l-9 4-9-4zm0 0 9 4 9-4m-9 4v8m-9-4v8l9 4 9-4v-8m-9 4v8"/></svg>Stack cubes</button>
+        <button data-task="hang" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M21 3v21M14 25h13M21 8 14 5m7 10-11-5"/><circle cx="9" cy="15" r="7"/><circle cx="9" cy="15" r="4"/></svg>Hang tape</button>
+        <button data-task="lemon" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17h24q-3 7-12 7T2 17zm5-2Q5 9 11 7c3-3 9-2 10 1l2 1-1 2q0 2-2 4M10 12l2-2"/></svg>Plate a lemon</button>
+        <button data-task="stapler" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20h22v4H3zm2 0v-4m5 4v-6m-7-3 19-6 2 6-20 6zm16 2 1 2"/></svg>Press stapler</button>
+      </div>
+      <div id="sim-help" aria-label="Mouse controls">
+        <span><svg viewBox="0 0 24 24"><path d="M3 3l7 16 2-7 7-2Z"/><path d="M15 15l6 6m-5 0h5v-5"/></svg><strong id="sim-drag-key"></strong><span id="sim-drag-help"></span></span>
+        <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v8H5"/><path fill="currentColor" d="M6 10Q5 3 12 3v7Z"/></svg><strong id="sim-click-key"></strong><span id="sim-click-help"></span></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 2v20M7 7l5-5 5 5M7 17l5 5 5-5"/></svg><strong>Scroll</strong><span id="sim-scroll-help"></span></span>
+        <span id="sim-tilt-help" hidden><strong>Right-drag</strong> to tilt</span>
+      </div>
+      <div class="sim-stage">
+        <canvas id="sim-view" tabindex="0" aria-label="3D robot workbench" aria-describedby="sim-help"></canvas>
+        <div id="sim-fallback" role="status" hidden>WebGL unavailable. Continuing in CPU mode.</div>
+        <div id="sim-loading" role="status">Opening the workbench…</div>
+        <div class="sim-task" aria-live="polite">
+          <small id="sim-count"></small>
+          <strong id="sim-action"></strong>
+          <span id="sim-tip"></span>
+          <div class="sim-progress-row">
+            <progress id="sim-progress" aria-label="Progress"></progress>
+            <span id="sim-percent"></span>
+          </div>
+        </div>
+        <aside class="sim-probe" id="sim-probe" aria-label="ProBE simulation" hidden>
+          <button id="sim-probe-toggle" aria-expanded="true" aria-controls="sim-probe-body">
+            ProBE <span id="sim-probe-phase"></span><span id="sim-probe-clock"></span>
+          </button>
+          <div id="sim-probe-body">
+            <video id="sim-probe-view" muted playsinline preload="none" disablepictureinpicture aria-label="UR10e exploring the workspace"></video>
+            <div id="sim-probe-caption"></div>
+            <div id="sim-probe-done" hidden>
+              <div>Frames collected <strong>18,000</strong></div>
+            </div>
+          </div>
+        </aside>
+        <div id="sim-arrow" aria-hidden="true" hidden></div>
+        <div id="sim-marker" hidden><span id="sim-pick-label"></span></div>
+        <div id="sim-port" hidden><span id="sim-drop-label"></span></div>
+        <button id="sim-next" hidden>Install &amp; teleoperate →</button>
+        <label id="sim-wrist" hidden>Wrist
+          <input type="range" id="sim-tilt" aria-label="Wrist tilt in degrees" min="0" max="80" value="0">
+          <output id="sim-degrees" for="sim-tilt">0°</output>
+        </label>
+        <div id="sim-controls" hidden>
+          <select id="sim-camera" aria-label="Camera view">
+            <option>Full view</option>
+            <option>Close-up</option>
+            <option>Tripod</option>
+            <option>Wrist</option>
+          </select>
+          <div><button id="sim-down" aria-label="Lower gripper">−</button><output id="sim-height"></output><button id="sim-up" aria-label="Raise gripper">+</button></div>
+          <button id="sim-grip"></button>
+        </div>
+      </div>
+      <div class="sim-stats" aria-label="Simulated time">
+        <div>3D printing <small>est.</small><strong id="sim-print-time">06:00:00</strong></div>
+        <div>Assembly <small id="sim-assembly-rate"></small><strong id="sim-assembly-time">00:00:00</strong></div>
+        <div>Install <small>est.</small><strong id="sim-setup-time">—</strong></div>
+        <div>Teleop<strong id="sim-teleop-time">00:00:00</strong></div>
+        <div>Total<strong id="sim-total-time">06:00:00</strong></div>
+      </div>
+      <dialog id="sim-tutorial" aria-labelledby="sim-guide-title">
+        <h3 id="sim-guide-title">How to play</h3>
+        <div id="sim-build-guide">
+          <p>Build the controller in three stages. The clock starts when you pick up the first motor.</p>
+          <ol>
+            <li><strong>Fit the parts</strong>Drag the part in the gold ring to the mint ring and release. You can also click the part, then click the target.</li>
+            <li><strong>Tighten the screws</strong>Drag the driver tip along the arrow to the first screw. Release it there. The driver tightens the whole group automatically.</li>
+            <li><strong>Connect the cables</strong>Slide each marked plug into its socket. Connect both ends, then install GELLO to start teleoperation.</li>
+          </ol>
+          <p class="sim-shortcuts">Drag the mat to rotate the view. Scroll to zoom. Press <kbd>Enter</kbd> to pick up or place a part and <kbd>Esc</kbd> to cancel.</p>
+        </div>
+        <div id="sim-drive-guide" hidden>
+          <p>The clock starts with your first movement or grip. Selecting a different task restarts only the teleoperation stage.</p>
+          <ol id="sim-steps"></ol>
+          <p class="sim-shortcuts">Use the arrow keys to move, <kbd>W</kbd> / <kbd>S</kbd> for height and <kbd>Space</kbd> to grip. Shift + right-drag to orbit in Full view or Close-up.</p>
+        </div>
+        <form method="dialog"><button autofocus>Got it</button></form>
+      </dialog>
+      <section id="sim-result" aria-labelledby="sim-result-title" tabindex="-1" hidden>
+        <div class="sim-report">
+          <div class="sim-outcome">
+            <div>
+              <div class="sim-caption" id="sim-result-task"></div>
+              <h3 id="sim-result-title"></h3>
+            </div>
+            <svg viewBox="0 0 64 64" width="70" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#d9ede2"/>
+              <path d="m18 32 10 10 19-21" fill="none" stroke="#196448" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="sim-totals">
+            <span id="sim-result-label"></span><strong id="sim-result-total"></strong>
+          </div>
+          <div class="sim-breakdown">
+            <div><span>3D printing</span><strong id="sim-result-print"></strong></div>
+            <div><span id="sim-assembly-label">Assembly</span><strong id="sim-result-assembly"></strong></div>
+            <div><span>Installation</span><strong id="sim-result-setup"></strong></div>
+            <div><span>Teleoperation</span><strong id="sim-result-teleop"></strong></div>
+          </div>
+          <p id="sim-result-note"></p>
+          <p class="sim-comparison"><strong>ProBE · 10 min</strong> The UR10e collected 18,000 frames of task-independent motion at 30 Hz.</p>
+          <div class="sim-again">
+            <button id="sim-repeat">Try again</button>
+            <button id="sim-rebuild">Assemble from scratch</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details class="sim-note">
+      <summary>Timing assumptions, model credits and licenses</summary>
+      <p>See the <a href="./static/models/gello/sources.txt">model sources and modifications</a>. The simulator assumes 6 hours for printing and 30 minutes for installation. Going straight to teleoperation also includes a 30-minute assembly estimate.</p>
+      <p>ProBE starts with the first assembly action and continues at 10× after assembly. Minimizing the preview keeps its clock running. The animation follows the real UR10e experiment. The robot probes an empty workspace for 10 minutes at 30 Hz. The preview ends when data collection is complete.</p>
+      <p>License notices for <a href="./static/models/gello/GELLO-LICENSE.txt">GELLO</a>,
+        <a href="./static/models/gello/UR-LICENSE.txt">UR10e</a>,
+        <a href="./static/models/gello/Robotiq-LICENSE.txt">Robotiq 2F-85</a> and
+        <a href="./static/js/vendor/three.LICENSE.txt">Three.js</a>.</p>
+    </details>
   </div>
 </section>
 

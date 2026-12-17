@@ -115,3 +115,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// The launcher is part of the project page. Keep the 3D modules out of the initial load.
+{
+  const stage=document.querySelector('#gello .sim');
+  const intro=document.getElementById('sim-intro');
+  const buttons=intro.querySelectorAll('button');
+  const message=document.getElementById('sim-message');
+  const graphics=document.getElementById('sim-graphics');
+  const linux=/Linux/i.test(navigator.platform+' '+navigator.userAgent);
+  graphics.value=linux?'cpu':'gpu';
+  try{if(sessionStorage.getItem('gello-cpu'))graphics.value='cpu';}catch{}
+  async function launch(driving){
+    graphics.disabled=true;
+    // Don't keep offscreen comparison videos decoding behind the workbench.
+    for(const video of document.querySelectorAll('video')){
+      if(video.getBoundingClientRect().bottom<=0)video.pause();
+    }
+    buttons.forEach(button=>button.disabled=true);
+    intro.setAttribute('aria-busy','true');
+    message.textContent='Loading the 3D workbench…';
+    try{
+      const {openWorkbench}=await import('./gello.js?v=3');
+      const start=await openWorkbench(driving,graphics.value);
+      stage.hidden=false;
+      start();
+      intro.hidden=true;
+      stage.scrollIntoView({block:'center'});
+    }catch(error){
+      graphics.disabled=false;
+      stage.hidden=true;
+      message.textContent='Could not open the workbench. Check your connection and try again.';
+      buttons.forEach(button=>button.disabled=false);
+      console.error(error);
+    }finally{
+      intro.removeAttribute('aria-busy');
+    }
+  }
+  for(const button of buttons)button.onclick=()=>launch(button.id==='sim-skip');
+}

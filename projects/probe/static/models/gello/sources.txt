@@ -1,0 +1,49 @@
+ProBE virtual workbench
+
+GELLO
+https://github.com/wuphilipp/gello_mechanical/tree/cad9abf4042108a45dd3a220f7cc9e869b8c44bf
+The UR5 base and links L1 through L5, common handle and trigger come from
+the ur5 and gripper STL directories. L2 motor pockets were shifted
+2 mm inward for the simulated fit. See GELLO-LICENSE.txt (MIT).
+
+XL330
+https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+The motor case and disk were modelled with geometric primitives using
+the 20 x 34 x 26 mm dimensions and GELLO mounting pattern. The two
+servo variants share a schematic exterior. This bundle does not contain
+the third-party motor STEP reference used in the earlier prototype.
+
+UR10e
+https://github.com/UniversalRobots/Universal_Robots_ROS2_Description
+https://github.com/NVlabs/curobo/tree/v0.8.0/src/curobo/content/assets/robot/ur_description
+The cuRobo ur_description asset directory credits Universal Robots ROS2
+Description under BSD-3-Clause. The visual subset of the flattened
+UR10e URDF retains the original joint and visual transforms. Transmission, dynamics, camera and collision data
+are omitted. Each GLB fragment points to a group of visual meshes converted
+from COLLADA. See UR-LICENSE.txt (BSD 3-Clause).
+
+Robotiq 2F-85
+https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85
+The finger and mount meshes and nominal linkage locations come from
+MuJoCo Menagerie. The browser approximates the finger linkage, uses a
+tool with adjustable pitch for the tape task and assists object alignment. See Robotiq-LICENSE.txt (BSD 2-Clause).
+
+The tape roll, hanger, lemon, plate and stapler are original procedural
+models inspired by the project videos. Their dimensions and the simulated
+contacts, threading, rolling and lever travel are illustrative.
+
+The geometry was simplified, split at sharp edges, converted to metres
+and packed as gzip-compressed GLB files. This is an interactive illustration
+of the hardware. The driver, selected fasteners, U2D2, power hub, host,
+supply, cameras, tripod and connectors are original schematic models. Balancing bands,
+springs and some fasteners are omitted. The simulation is not a wiring
+or installation manual. Names identify the simulated products and do
+not imply endorsement. The assets retain their individual licences.
+
+Rendering
+https://github.com/mrdoob/three.js/tree/r169
+Three.js 0.169.0 with GLTFLoader, RoomEnvironment and RoundedBoxGeometry
+bundled with esbuild. See ../../js/vendor/three.LICENSE.txt (MIT).
+
+The ProBE preview (../../videos/gello-probe.mp4) was rendered offline
+with the UR10e and gripper models above using tools/render-probe.mjs.
