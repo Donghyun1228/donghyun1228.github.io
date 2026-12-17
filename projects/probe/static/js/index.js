@@ -154,3 +154,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   for(const button of buttons)button.onclick=()=>launch(button.id==='sim-skip');
 }
+
+{
+  const copyBtn = document.getElementById('bibtex-copy-btn');
+  const codeEl = document.getElementById('bibtex-code');
+  if (copyBtn && codeEl) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+      } catch {}
+    });
+  }
+}
