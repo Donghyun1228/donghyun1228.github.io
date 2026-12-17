@@ -22,6 +22,7 @@ main:
     conference_short: ICRA
     conference: IEEE International Conference on Robotics and Automation <strong>(ICRA)</strong>, 2026.
     pdf: https://arxiv.org/pdf/2511.22364
+    code: https://github.com/snumprlab/binder
     page: https://seongwon980.github.io/projects/binder
     image: ./assets/img/binder.png
 
@@ -30,5 +31,6 @@ main:
     conference_short: AAAI
     conference: AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong>, 2026.
     pdf: https://arxiv.org/pdf/2511.13036
+    code: https://github.com/dinyudin203/uCLIP
     page: https://dinyudin203.github.io/uCLIP-project/
     image: ./assets/img/uclip.png
