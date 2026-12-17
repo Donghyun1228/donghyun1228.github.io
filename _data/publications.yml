@@ -1,10 +1,12 @@
 main:
 
-  - title: "A Paper on Demonstration-Free VLA Adaptation"
-    authors: <strong>Donghyun Shin</strong>, ...
-    conference_short: Under Review
-    conference: Under Review.
-    image: ./assets/img/under_review.png
+  - title: "ProBE: Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing"
+    authors: <strong>Donghyun Shin*</strong>, Jimin Ryu*, Byeonghwi Kim, Yejun Kim, Seongwon Cho, Jonghyun Choi (*Equal contribution)
+    conference_short: arXiv
+    conference: arXiv preprint arXiv:2612.25949, 2026.
+    pdf: https://arxiv.org/pdf/2612.25949
+    page: https://donghyun1228.github.io/projects/probe/
+    image: ./assets/img/probe.png
 
   - title: "Domain Arithmetic: One-Shot VLA Adaptation under Environmental Shifts"
     authors: Taewook Kang*, Taeheon Kim*, <strong>Donghyun Shin</strong>, Jonghyun Choi (*Equal contribution)
