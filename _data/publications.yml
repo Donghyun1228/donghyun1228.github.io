@@ -1,6 +1,6 @@
 main:
 
-  - title: "ProBE: Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing"
+  - title: "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing"
     authors: <strong>Donghyun Shin*</strong>, Jimin Ryu*, Byeonghwi Kim, Yejun Kim, Seongwon Cho, Jonghyun Choi (*Equal contribution)
     conference_short: arXiv
     conference: arXiv preprint arXiv:2612.25949, 2026.
