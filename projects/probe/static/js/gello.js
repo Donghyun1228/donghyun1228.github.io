@@ -325,7 +325,7 @@ function start(ctx,kit,ur,graphics) {
     timer.mode(drive,!current());
     activity();
     driving=drive;
-    cameraMenu.value=drive&&task!=='stack'?'Close-up':'Full view';
+    cameraMenu.value='Full view';
     scroll=0;
     get('build').setAttribute('aria-pressed',String(!drive));
     get('drive').setAttribute('aria-pressed',String(drive));
@@ -602,7 +602,7 @@ export async function openWorkbench(driving,graphics){
   const styles=new Promise((resolve,reject)=>{
     const link=document.createElement('link');
     link.rel='stylesheet';
-    link.href=new URL('../css/gello.css?v=2',import.meta.url);
+    link.href=new URL('../css/gello.css?v=3',import.meta.url);
     link.onload=resolve;
     link.onerror=()=>{link.remove();reject(new Error('Missing workbench styles'));};
     document.head.append(link);

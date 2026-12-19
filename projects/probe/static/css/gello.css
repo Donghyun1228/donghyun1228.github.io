@@ -145,8 +145,8 @@
 #sim-probe-caption { padding: 7px 10px; color: #355348; font-size: 14px; text-align: center; }
 #sim-probe-done { padding: 8px 12px; color: #355348; }
 #sim-probe-done div { display: flex; justify-content: space-between; padding: 2px 0; }
-.sim-comparison { color: #425c51; font-size: 13px; margin: 0 0 20px; border-top: 1px solid #ccdbd3; padding-top: 14px; }
-.sim-comparison strong { color: var(--fern); margin-right: 7px; white-space: nowrap; }
+.sim-comparison { color: #425c51; font-size: 15px; line-height: 1.5; margin: 0 0 20px; border-top: 1px solid #ccdbd3; padding-top: 14px; }
+.sim-comparison strong { display: block; color: var(--fern); text-align: left; font-size: 18px; margin-bottom: 5px; }
 .sim-probe.clear-wrist { top: auto; bottom: 12px; }
 
 #sim-help {

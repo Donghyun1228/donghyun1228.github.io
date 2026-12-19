@@ -11,13 +11,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=24">
-  <script defer src="./static/js/index.js?v=15"></script>
+  <link rel="stylesheet" href="./static/css/index.css?v=34">
+  <script defer src="./static/js/index.js?v=24"></script>
 </head>
 <body>
+<button id="outline-toggle" type="button" aria-label="On this page" aria-controls="page-outline" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 6h18M3 12h18M3 18h18"/><path d="M5 5l14 14M19 5L5 19"/>
+  </svg>
+</button>
+<nav id="page-outline" class="page-outline" aria-labelledby="outline-title">
+  <p id="outline-title">On this page</p>
+</nav>
+<template id="copy-section-link">
+  <button class="copy-link" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+    </svg>
+    <span role="status">Copy link</span>
+  </button>
+</template>
 
 <!-- Hero Header (Nerfies Style) -->
-<section class="hero">
+<section class="hero" id="overview">
   <div class="hero-body" style="padding-bottom: 1.5rem;">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
@@ -56,9 +72,15 @@
               </span>
               <!-- Code Link -->
               <span class="link-block">
-                <a href="#method" class="external-link button is-normal is-rounded is-dark" title="Code coming soon">
+                <button type="button" class="external-link button is-normal is-rounded is-dark" disabled>
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code (Coming Soon)</span>
+                </button>
+              </span>
+              <span class="link-block">
+                <a class="button is-normal is-rounded demo-link" href="#data-collection">
+                  <span class="icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l6 17 3-7 7-3z M12 13l8 8"/></svg></span>
+                  <span>Try the Teleop Simulator</span>
                 </a>
               </span>
             </div>
@@ -73,9 +95,10 @@
 <section class="hero teaser" id="video">
   <div class="container is-max-desktop">
     <div class="hero-body">
+      <p class="video-intro">Imagine moving your robot to a new workspace or simply changing its camera angle. Watch how a VLA policy can fail at a familiar task and how <strong>ProBE</strong> helps it adapt.</p>
       <div class="publication-video" style="margin-bottom: 1.25rem;">
-        <video controls preload="metadata" poster="./static/images/real_demo_poster.jpg">
-          <source src="./static/videos/real_robot_demo.mp4?v=2" type="video/mp4">
+        <video width="1280" height="720" controls preload="metadata" poster="./static/images/real_demo_poster.jpg?v=6">
+          <source src="./static/videos/real_robot_demo.mp4?v=5" type="video/mp4">
         </video>
       </div>
       <div class="tldr-box">
@@ -130,7 +153,7 @@
     </div>
 
     <div class="figure-stage-wide" style="margin-bottom: 1.5rem;">
-      <img src="./static/images/fig1a_motivation.png" alt="VLA policies fail under configuration changes" style="max-width: 900px; width: 100%;">
+      <img src="./static/images/fig1a_motivation.png" width="1197" height="373" alt="VLA policies fail under configuration changes" style="max-width: 900px; width: 100%;">
     </div>
 
     <div class="content" style="font-size: 1.02rem; line-height: 1.7; color: #3c4652;">
@@ -151,7 +174,7 @@
 </section>
 
 <!-- Approach -->
-<section class="section" id="method">
+<section class="section" id="approach">
   <div class="container is-max-desktop">
     <div class="section-header">
       <span class="section-tag">Approach</span>
@@ -166,17 +189,24 @@
       <!-- 3-Panel Interactive Strip (all 3 stay visible; clicked stage expands) -->
       <div id="approach-overview-grid" class="approach-overview-grid" role="tablist" aria-label="ProBE Approach Stages">
         <button type="button" class="approach-panel-btn" data-stage-select="a" style="--base-ratio: 1.098; --active-flex: 1.807;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 1: Source Preparation">
-          <img src="./static/images/fig2a_source_prep.png" alt="Stage 1: Source Preparation">
+          <span class="stage-tab-label">Stage 1</span>
+          <img src="./static/images/fig2a_source_prep.png" width="904" height="1162" alt="Stage 1: Source Preparation">
         </button>
         <button type="button" class="approach-panel-btn" data-stage-select="b" style="--base-ratio: 1.0; --active-flex: 1.602;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 2: Measure Layer Sharing">
-          <img src="./static/images/fig2b_layer_sharing.png" alt="Stage 2: Measure Layer Sharing">
+          <span class="stage-tab-label">Stage 2</span>
+          <img src="./static/images/fig2b_layer_sharing.png" width="823" height="1162" alt="Stage 2: Measure Layer Sharing">
         </button>
         <button type="button" class="approach-panel-btn" data-stage-select="c" style="--base-ratio: 1.254; --active-flex: 2.167;" role="tab" aria-selected="false" aria-controls="approach-detail-panel" aria-label="Inspect Stage 3: Target Adaptation">
-          <img src="./static/images/fig2c_target_adapt.png" alt="Stage 3: Target Adaptation">
+          <span class="stage-tab-label">Stage 3</span>
+          <img src="./static/images/fig2c_target_adapt.png" width="1032" height="1162" alt="Stage 3: Target Adaptation">
         </button>
       </div>
 
       <p id="approach-hint" class="approach-hint">Click any stage to focus and read details.</p>
+
+      <dialog id="stage-zoom" aria-label="Enlarged stage diagram">
+        <form method="dialog"><button autofocus>Close ×</button></form>
+      </dialog>
 
       <!-- Detail Panel Below the 3 Figures -->
       <div id="approach-detail-panel" class="approach-detail-panel" role="tabpanel" aria-live="polite">
@@ -190,6 +220,9 @@
           </button>
         </div>
         <p id="spotlight-desc" class="spotlight-desc"></p>
+        <button type="button" id="stage-figure" aria-haspopup="dialog">
+          <span>Enlarge figure ↗</span>
+        </button>
         <ul id="spotlight-bullets" class="spotlight-bullets"></ul>
       </div>
     </div>
@@ -197,7 +230,7 @@
 </section>
 
 <!-- Experiments -->
-<section class="section" id="results">
+<section class="section" id="experiments">
   <div class="container is-max-desktop">
     <div class="section-header">
       <span class="section-tag">Experiments</span>
@@ -209,7 +242,7 @@
     </div>
 
     <!-- 1. Quantitative Tables First (Tabbed Panel) -->
-    <h3 class="sub-heading" style="margin-top: 1.25rem;">Quantitative Results</h3>
+    <h3 class="sub-heading" id="results" data-outline="Results" style="margin-top: 1.25rem;">Quantitative Results</h3>
     <div class="panel-tabs" data-tab-group="quant-tables">
       <button type="button" class="panel-tab-btn is-active" data-tab-target="table-panel-libero">LIBERO Simulation (40 Tasks)</button>
       <button type="button" class="panel-tab-btn" data-tab-target="table-panel-real">Real-World UR10e (4 Tasks)</button>
@@ -383,7 +416,7 @@
     </div>
 
     <!-- 2. Real-World Rollouts by Task (Single Synchronized 3-Way Split-Screen Video, Third-Person Only) -->
-    <h3 class="sub-heading" id="rollouts" style="margin-top: 2.5rem;">Real-World UR10e Rollouts by Task</h3>
+    <h3 class="sub-heading" id="rollouts" data-outline="Robot rollouts" style="margin-top: 2.5rem;">Real-World UR10e Rollouts by Task</h3>
     <p class="sub-note">Select a task to compare the policy in the source configuration, zero-shot in the target configuration, and after ProBE adaptation.</p>
 
     <div class="panel-tabs" data-tab-group="task-rollouts">
@@ -401,7 +434,7 @@
         <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(88.9%)</span></div>
       </div>
       <div class="split-video-wrap">
-        <video autoplay muted loop playsinline controls>
+        <video autoplay width="1440" height="480" muted loop playsinline controls>
           <source src="./static/videos/real_stack_compare.mp4?v=3way" type="video/mp4">
         </video>
         <div class="split-divider-1"></div>
@@ -418,7 +451,7 @@
         <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(94.4%)</span></div>
       </div>
       <div class="split-video-wrap">
-        <video muted loop playsinline controls>
+        <video width="1440" height="480" muted loop playsinline controls>
           <source src="./static/videos/real_stapler_compare.mp4?v=3way" type="video/mp4">
         </video>
         <div class="split-divider-1"></div>
@@ -435,7 +468,7 @@
         <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(86.1%)</span></div>
       </div>
       <div class="split-video-wrap">
-        <video muted loop playsinline controls>
+        <video width="1440" height="480" muted loop playsinline controls>
           <source src="./static/videos/real_hang_compare.mp4?v=3way-bot" type="video/mp4">
         </video>
         <div class="split-divider-1"></div>
@@ -452,7 +485,7 @@
         <div class="rollout-slot-label is-ours">Target · ProBE <span class="slot-rate">(100.0%)</span></div>
       </div>
       <div class="split-video-wrap">
-        <video muted loop playsinline controls>
+        <video width="1440" height="480" muted loop playsinline controls>
           <source src="./static/videos/real_lemon_compare.mp4?v=3way" type="video/mp4">
         </video>
         <div class="split-divider-1"></div>
@@ -477,7 +510,7 @@
 
     <!-- Analysis 1: Component Ablation (Table 3) -->
     <div class="analysis-item">
-      <h3 class="sub-heading" style="margin-top: 0;">Component Ablation</h3>
+      <h3 class="sub-heading" id="ablation" data-outline="Ablation" style="margin-top: 0;">Component Ablation</h3>
       <p class="sub-note">
         Success rate (%) in LIBERO under large viewpoint shift (View-L) and 30&deg; action-frame rotation (AFR-30&deg;).
         Both sharing the action expert and applying regularization are needed, lifting average success from
@@ -542,7 +575,7 @@
 
     <!-- Analysis 2: Regularization Across Layers (Table 4) -->
     <div class="analysis-item">
-      <h3 class="sub-heading" style="margin-top: 0;">Regularization Across Layers</h3>
+      <h3 class="sub-heading" id="regularization" data-outline="Regularization" style="margin-top: 0;">Regularization Across Layers</h3>
       <p class="sub-note">
         Comparing layer-wise regularization weights <em>w<sub>l</sub></em> on LIBERO (View-L and AFR-30&deg;).
         Sharing-guided weighting (1 &minus; <em>s<sub>l</sub><sup>k</sup></em>) achieves <strong>82.7%</strong>,
@@ -595,7 +628,7 @@
 
     <!-- Analysis 3: Neuron Sharing Across Layers (Fig. 4) -->
     <div class="analysis-item">
-      <h3 class="sub-heading" style="margin-top: 0;">Neuron Sharing Across Layers</h3>
+      <h3 class="sub-heading" id="neuron-sharing" data-outline="Neuron sharing" style="margin-top: 0;">Neuron Sharing Across Layers</h3>
       <p class="sub-note">
         Both the vision encoder and action expert share their early layers almost fully, while sharing decreases in
         deeper layers where most unshared neurons are manipulation-specific. This aligns with the well-known trend that
@@ -603,43 +636,45 @@
         sharing-guided regularization to adapt shared dynamics while protecting manipulation skills.
       </p>
       <div class="figure-stage">
-        <img src="./static/images/fig4_neuron_sharing.png" alt="Neuron sharing between manipulation and IDM across layers" style="max-width: 560px; width: 100%;">
+        <img src="./static/images/fig4_neuron_sharing.png" width="1158" height="672" alt="Neuron sharing between manipulation and IDM across layers" style="max-width: 560px; width: 100%;">
       </div>
     </div>
 
     <!-- Analysis 3: Scaling the Probing Budget (Fig. 5) -->
     <div class="analysis-item">
-      <h3 class="sub-heading" style="margin-top: 0;">Scaling the Probing Budget</h3>
+      <h3 class="sub-heading" id="probing-budget" data-outline="Probing budget" style="margin-top: 0;">Scaling the Probing Budget</h3>
       <p class="sub-note">
         With under <strong>1 min (1k frames)</strong> of probing, ProBE beats all demonstration-free baselines
         (53.2% vs. 41.5%). With just <strong>4 min (5k frames)</strong>, it surpasses even the best demonstration-based
         baseline (67.2% vs. 57.5%).
       </p>
       <div class="figure-stage">
-        <img src="./static/images/fig5_scaling.png" alt="Scaling the probing budget" style="max-width: 560px; width: 100%;">
+        <img src="./static/images/fig5_scaling.png" width="1017" height="593" alt="Scaling the probing budget" style="max-width: 560px; width: 100%;">
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="gello" aria-labelledby="gello-title">
+<section class="section" id="data-collection" aria-labelledby="gello-title">
   <div class="container is-max-desktop">
     <div class="section-header">
-      <span class="section-tag">Interactive demo</span>
-      <h2 class="section-title" id="gello-title">How long does it take to collect one demo?</h2>
-      <p class="section-subtitle">In a new environment, it can take hours to build and install teleoperation hardware before you record your first demonstration. Assemble GELLO and record one of four tasks with the UR10e. Meanwhile, watch ProBE collect observations by exploring the workspace.</p>
+      <span class="section-tag">The Cost of Data Collection</span>
+      <h2 class="section-title" id="gello-title">What does it take to collect even one demonstration?</h2>
+      <p class="section-subtitle">Recent few-shot methods can adapt a policy with just a handful of new demonstrations. One-shot methods bring that number down to one. <strong>Can we bring it down to zero?</strong> That question motivated ProBE.</p>
+      <p class="section-subtitle">Imagine arriving at a new site with a robot but no teleoperation equipment or expert operator. How would you collect even that one demonstration?</p>
+      <p class="section-subtitle">Try collecting a demonstration for imitation learning. Assemble <strong>GELLO</strong>, a miniature arm that lets you guide the UR10e by hand, then demonstrate a task. Watch the ProBE preview to see how the robot can gather data on its own.</p>
     </div>
-    <p class="sim-desktop">Open this demo on a desktop with a mouse or trackpad to assemble GELLO and operate the robot.</p>
+    <p class="sim-desktop">Open this simulator on a desktop with a mouse or trackpad to assemble GELLO and operate the robot.</p>
     <div id="sim-intro">
       <div class="sim-route">
         <div>
           <h3><span>01</span> Assemble GELLO</h3>
-          <p>Fit the motors, tighten the screws and plug in the cables. Follow the arrows from the gold ring to the mint ring.</p>
+          <p>The parts are printed and the motors are ready. The clock starts at 6 hours to account for printing. Follow the arrows to fit the motors, tighten the screws and connect the cables.</p>
           <button id="sim-start">Start simulator <span aria-hidden="true">→</span></button>
         </div>
         <div>
           <h3><span>02</span> Teleoperate</h3>
-          <p>Stack cubes, hang tape, plate a lemon or press a stapler with your mouse. If you skip assembly, the total includes a 30-minute estimate for that step.</p>
+          <p>Use your mouse to stack cubes, hang tape, plate a lemon or press a stapler. If you skip assembly, we estimate 30 minutes for it. Both routes include 30 minutes for installation.</p>
           <button id="sim-skip">Skip to teleoperation <span aria-hidden="true">→</span></button>
         </div>
       </div>
@@ -781,7 +816,10 @@
             <div><span>Teleoperation</span><strong id="sim-result-teleop"></strong></div>
           </div>
           <p id="sim-result-note"></p>
-          <p class="sim-comparison"><strong>ProBE · 10 min</strong> The UR10e collected 18,000 frames of task-independent motion at 30 Hz.</p>
+          <div class="sim-comparison">
+            <strong>From one new demonstration to zero</strong>
+            <p>You showed the robot how to perform a task. ProBE adapts without a new expert demonstration. In our experiment, the UR10e collected 18,000 frames on its own in 10 minutes. This excludes training time.</p>
+          </div>
           <div class="sim-again">
             <button id="sim-repeat">Try again</button>
             <button id="sim-rebuild">Assemble from scratch</button>
@@ -789,10 +827,25 @@
         </div>
       </section>
     </div>
+    <details class="sim-timing">
+      <summary>How are these times estimated?</summary>
+      <p>We based this example on our first GELLO build. The simulation assumes the electronics and tools are on hand. Printing, assembly and installation are one-time costs for this setup. You can reuse the controller for later demonstrations.</p>
+      <dl>
+        <dt>3D printing · 6 hours</dt>
+        <dd>In our lab, printing the parts took about two days from start to finish. Printer availability limited how many parts we could print each day. We allow 6 hours for printing here, excluding scheduling delays. The clock includes time when the printer is running and the operator is free to do other work.</dd>
+        <dt>Assembly · 10× or 30 minutes</dt>
+        <dd>Our first build took several hours. Here, one action can tighten a whole set of screws, so each second you spend assembling counts as ten on the clock. If you skip assembly, we use a shorter estimate of 30 minutes instead.</dd>
+        <dt>Installation · 30 minutes</dt>
+        <dd>We allow half an hour to mount the controller, connect it and check that its movements match the robot’s. This is a planning estimate. Actual setup time varies with the equipment and operator.</dd>
+        <dt>Teleoperation · real time</dt>
+        <dd>The timer measures your active time from the first control input until you finish the task.</dd>
+        <dt>ProBE · 10 minutes of data collection</dt>
+        <dd>In our UR10e experiment, the robot explored an empty workspace while the cameras recorded 18,000 frames at 30 Hz. The preview shows this at 10× speed starting with your first assembly action. It continues when minimized and ends before policy adaptation.</dd>
+      </dl>
+    </details>
     <details class="sim-note">
-      <summary>Timing assumptions, model credits and licenses</summary>
-      <p>See the <a href="./static/models/gello/sources.txt">model sources and modifications</a>. The simulator assumes 6 hours for printing and 30 minutes for installation. Going straight to teleoperation also includes a 30-minute assembly estimate.</p>
-      <p>ProBE starts with the first assembly action and continues at 10× after assembly. Minimizing the preview keeps its clock running. The animation follows the real UR10e experiment. The robot probes an empty workspace for 10 minutes at 30 Hz. The preview ends when data collection is complete.</p>
+      <summary>Model credits and licenses</summary>
+      <p>See the <a href="./static/models/gello/sources.txt">model sources and modifications</a>.</p>
       <p>License notices for <a href="./static/models/gello/GELLO-LICENSE.txt">GELLO</a>,
         <a href="./static/models/gello/UR-LICENSE.txt">UR10e</a>,
         <a href="./static/models/gello/Robotiq-LICENSE.txt">Robotiq 2F-85</a> and
@@ -802,7 +855,7 @@
 </section>
 
 <!-- Citation -->
-<section class="section" id="BibTeX">
+<section class="section" id="citation">
   <div class="container is-max-desktop">
     <div class="section-header" style="margin-bottom: 1rem;">
       <span class="section-tag">Citation</span>
